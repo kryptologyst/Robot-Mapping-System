@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- SLAM System Launch File -->
+  
+  <!-- Arguments -->
+  <arg name="use_sim_time" default="false"/>
+  <arg name="config_file" default="$(find robot_mapping_slam)/config/slam_config.yaml"/>
+  <arg name="log_level" default="info"/>
+  
+  <!-- Set use_sim_time parameter -->
+  <param name="use_sim_time" value="$(arg use_sim_time)"/>
+  
+  <!-- SLAM Node -->
+  <node pkg="robot_mapping_slam" exec="slam_node.py" name="slam_node" output="screen">
+    <param name="log_level" value="$(arg log_level)"/>
+    <param name="config_file" value="$(arg config_file)"/>
+  </node>
+  
+  <!-- Visualization Node -->
+  <node pkg="robot_mapping_slam" exec="visualization_node.py" name="visualization_node" output="screen">
+    <param name="log_level" value="$(arg log_level)"/>
+  </node>
+  
+  <!-- Static Transform Publisher for map frame -->
+  <node pkg="tf2_ros" exec="static_transform_publisher" name="map_tf_publisher" 
+        args="0 0 0 0 0 0 map odom"/>
+  
+</launch>

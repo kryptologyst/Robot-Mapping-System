@@ -1,0 +1,57 @@
+# Core dependencies
+numpy>=1.21.0
+matplotlib>=3.5.0
+scipy>=1.7.0
+scikit-learn>=1.0.0
+
+# Computer vision and perception
+opencv-python>=4.5.0
+plotly>=5.0.0
+
+# Web interface
+streamlit>=1.0.0
+
+# Data handling
+pandas>=1.3.0
+tqdm>=4.60.0
+pyyaml>=6.0
+
+# Configuration management
+omegaconf>=2.1.0
+hydra-core>=1.1.0
+
+# Logging and monitoring
+wandb>=0.12.0
+tensorboard>=2.8.0
+
+# ROS 2 dependencies (optional)
+rclpy>=3.0.0
+geometry_msgs>=4.0.0
+nav_msgs>=4.0.0
+sensor_msgs>=4.0.0
+tf2_ros>=0.20.0
+tf2_geometry_msgs>=0.20.0
+
+# Development dependencies
+pytest>=6.0.0
+pytest-cov>=3.0.0
+black>=22.0.0
+ruff>=0.1.0
+mypy>=0.950
+pre-commit>=2.15.0
+
+# Optional simulation dependencies
+gazebo-ros>=3.0.0
+gazebo-ros-pkgs>=3.0.0
+gazebo-ros-control>=3.0.0
+robot-state-publisher>=2.5.0
+joint-state-publisher>=2.2.0
+xacro>=2.0.0
+
+# Optional advanced dependencies
+torch>=2.0.0
+torchvision>=0.15.0
+stable-baselines3>=2.0.0
+gymnasium>=0.28.0
+open3d>=0.17.0
+pytorch3d>=0.7.0

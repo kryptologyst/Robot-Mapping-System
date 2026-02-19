@@ -1,0 +1,160 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robot-mapping-slam"
+version = "1.0.0"
+description = "Modern SLAM system for robot mapping with ROS 2 integration"
+authors = [
+    {name = "AI Assistant", email = "ai@example.com"}
+]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.10"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Robotics",
+]
+
+dependencies = [
+    "numpy>=1.21.0",
+    "matplotlib>=3.5.0",
+    "scipy>=1.7.0",
+    "scikit-learn>=1.0.0",
+    "opencv-python>=4.5.0",
+    "plotly>=5.0.0",
+    "streamlit>=1.0.0",
+    "pandas>=1.3.0",
+    "tqdm>=4.60.0",
+    "pyyaml>=6.0",
+    "omegaconf>=2.1.0",
+    "hydra-core>=1.1.0",
+    "wandb>=0.12.0",
+    "tensorboard>=2.8.0",
+    "rclpy>=3.0.0",
+    "geometry_msgs>=4.0.0",
+    "nav_msgs>=4.0.0",
+    "sensor_msgs>=4.0.0",
+    "tf2_ros>=0.20.0",
+    "tf2_geometry_msgs>=0.20.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=6.0.0",
+    "pytest-cov>=3.0.0",
+    "black>=22.0.0",
+    "ruff>=0.1.0",
+    "mypy>=0.950",
+    "pre-commit>=2.15.0",
+]
+simulation = [
+    "gazebo-ros>=3.0.0",
+    "gazebo-ros-pkgs>=3.0.0",
+    "gazebo-ros-control>=3.0.0",
+    "robot-state-publisher>=2.5.0",
+    "joint-state-publisher>=2.2.0",
+    "xacro>=2.0.0",
+]
+advanced = [
+    "torch>=2.0.0",
+    "torchvision>=0.15.0",
+    "stable-baselines3>=2.0.0",
+    "gymnasium>=0.28.0",
+    "open3d>=0.17.0",
+    "pytorch3d>=0.7.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/ai-assistant/robot-mapping-slam"
+Documentation = "https://robot-mapping-slam.readthedocs.io"
+Repository = "https://github.com/ai-assistant/robot-mapping-slam.git"
+Issues = "https://github.com/ai-assistant/robot-mapping-slam/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"robot_mapping_slam" = ["*.yaml", "*.yml", "*.json"]
+
+[tool.black]
+line-length = 88
+target-version = ['py310']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.ruff]
+target-version = "py310"
+line-length = 88
+select = [
+    "E",  # pycodestyle errors
+    "W",  # pycodestyle warnings
+    "F",  # pyflakes
+    "I",  # isort
+    "B",  # flake8-bugbear
+    "C4", # flake8-comprehensions
+    "UP", # pyupgrade
+]
+ignore = [
+    "E501",  # line too long, handled by black
+    "B008",  # do not perform function calls in argument defaults
+    "C901",  # too complex
+]
+
+[tool.ruff.per-file-ignores]
+"__init__.py" = ["F401"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_unreachable = true
+strict_equality = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "--cov=src/robot_mapping_slam",
+    "--cov-report=term-missing",
+    "--cov-report=html",
+    "--cov-report=xml",
+]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests as integration tests",
+    "unit: marks tests as unit tests",
+]
